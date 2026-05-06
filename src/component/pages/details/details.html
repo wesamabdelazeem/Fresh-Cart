@@ -1,39 +1,83 @@
+<section class="py-16 pt-24">
+  <div class="container">
 
-<section class="py-14">
-
-    <div class="container">
-        <h1 class="text-center text-4xl text-green-800">Details Products </h1>
-
-        <div class="grid sm:grid-cols-12 items-center gap-6">
-
-            <div class="col-span-3 ">
-                <img [src]="Details.imageCover" class="w-[300px] sm:w-full sm:mx-auto " [alt]="Details.title">
-                
-               
-                    <div class="flex justify-center mt-4 ">
-                         @for ( detail of Details.images; track $index) {
-                            <img [src]="detail" class=" w-[80px] h-[80px] " [alt]="Details.title"> 
-                         }
-                          
-                    </div>
-                     
-                
-             
-            </div>
-            <div class="col-span-9">
-                <h2 class="text-3xl text-gray-800 font-bold py-5">{{Details.title}}</h2>
-                <p class="text-xl text-gray-700 py-2">{{Details.description}}</p>
-                <span class="my-10 text-green-700 text-2xl">{{Details.category.name}}</span>
-
-                <div class="flex justify-between items-center">
-                    <span class="text-3xl font-medium  text-gray-900">{{Details.price}} EGP</span>
-                    <span class="text-3xl font-medium  text-gray-900"><i class="fas fa-star text-yellow-500"></i>{{Details.ratingsAverage}}</span>
-                </div>
-                <button class="btn" (click)="addproductItemTOCart(Details._id)">Add To Cart</button>
-
-            </div>
-            
+    @if (hasError) {
+      <div class="py-20 text-center glass max-w-2xl mx-auto">
+        <i class="fas fa-exclamation-triangle text-4xl text-amber-500 mb-4"></i>
+        <h3 class="text-xl font-bold text-slate-800 mb-2">Product Not Found</h3>
+        <p class="text-slate-500 mb-6">We couldn't retrieve the details for this product. It might have been removed or there's a connection issue.</p>
+        <div class="flex gap-4 justify-center">
+          <button (click)="getproductDetailes()" class="btn-main !m-0">
+            <i class="fas fa-sync-alt mr-2"></i> Retry
+          </button>
+          <a routerLink="/home" class="btn-outline !m-0">
+             Back to Shop
+          </a>
         </div>
-    </div>
+      </div>
+    } @else {
+      @if (Details && Details._id) {
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
 
+        <!-- Image Gallery -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass p-4 rounded-3xl overflow-hidden group">
+            <img [src]="Details.imageCover"
+                 class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-105"
+                 [alt]="Details.title" />
+          </div>
+
+          <div class="flex gap-3 overflow-x-auto pb-2 custom-scrollbar">
+            @for (img of Details.images; track $index) {
+              <div class="flex-shrink-0 w-24 h-24 glass p-1 rounded-xl cursor-pointer hover:border-green-500 transition-all">
+                <img [src]="img" class="w-full h-full object-cover rounded-lg" [alt]="Details.title" />
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Details -->
+        <div class="lg:col-span-7">
+          <div class="glass p-8 md:p-10">
+            <span class="badge-green mb-4">{{ Details.category.name }}</span>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-4 leading-tight">
+              {{ Details.title }}
+            </h1>
+
+            <div class="flex items-center gap-4 mb-8">
+              <div class="flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-600 rounded-lg font-bold text-lg">
+                <i class="fas fa-star text-amber-400"></i>
+                {{ Details.ratingsAverage }}
+              </div>
+              <span class="text-slate-400">|</span>
+              <span class="text-slate-500">{{ Details.ratingsQuantity }} Reviews</span>
+            </div>
+
+            <p class="text-lg text-slate-600 leading-relaxed mb-8">
+              {{ Details.description }}
+            </p>
+
+            <div class="flex items-center justify-between gap-6 p-6 bg-slate-50 rounded-2xl mb-8">
+              <div>
+                <span class="block text-slate-500 text-sm uppercase tracking-wider mb-1">Price</span>
+                <span class="text-4xl font-black text-green-700">{{ Details.price | number }} EGP</span>
+              </div>
+              <div class="text-right">
+                <span class="block text-slate-400 text-xs mb-1">In Stock</span>
+                <span class="text-slate-700 font-bold">Fast Delivery Available</span>
+              </div>
+            </div>
+
+            <button class="btn !w-full !py-4 !text-xl shadow-lg hover:shadow-green-200"
+                    (click)="addproductItemTOCart(Details._id)">
+              <i class="fas fa-cart-plus mr-3"></i> Add to Shopping Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    }
+    }
+
+  </div>
 </section>

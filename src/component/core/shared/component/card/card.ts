@@ -17,26 +17,21 @@ export class Card {
   private readonly cartServices=inject(CartServices)
   private readonly toastrService=inject(ToastrService)
 
-  addproductItemTOCart(id:string):void{
-
+  addproductItemTOCart(id: string): void {
     this.cartServices.getcartApi(id).subscribe({
-      next:(res)=>{
+      next: (res) => {
+        console.log('Added to cart:', res);
+        this.cartServices.countNumber.next(res.numOfCartItems);
 
-        console.log(res)
-        //behavior subject
-        this.cartServices.countNumber.next(res.numOfCartItems)
-
-        if(res.status==='success'){
-          this.toastrService.success(res.message,'Fresh Cart')
+        if (res.status === 'success') {
+          this.toastrService.success(res.message, 'Fresh Cart');
         }
       },
-      error:(err)=>{
-        console.log(err)
-         if(err.status==='fail'){
-          this.toastrService.success(err.message,'Fresh Cart')
-        }
+      error: (err) => {
+        console.error('Error adding to cart:', err);
+        this.toastrService.error(err.error?.message || 'Failed to add item to cart', 'Fresh Cart');
       }
-    })
+    });
   }
 
 }

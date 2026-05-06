@@ -77,7 +77,7 @@ export class Login implements OnInit {
         error:(err)=>{
 
           this.isLoading=false
-          this.mesgError=err.error.message|| "Incorrect email or password";
+          this.mesgError=err.error.message || "Incorrect email or password";
           console.log(this.mesgError)
           this.cdRef.detectChanges();
         }

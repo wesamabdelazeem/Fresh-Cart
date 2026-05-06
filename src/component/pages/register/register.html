@@ -1,168 +1,152 @@
-<section class="back p-10">
-  <form [formGroup]="registerForm" (ngSubmit)="submitform()" class="bg-gray-200 lg:w-[50%] md:w-[50%] mx-auto border-gray-500 shadow-lg rounded p-4 relative top-10 mt-5 mb-10 z-50">
-    <h1 class="text-green-700 text-center font-sans text-3xl mb-3">Register</h1>
-      <div class="relative mb-3">
-           @let namecontrol=registerForm.get('name');
-          <input [class]="{'border-green-700':namecontrol?.valid ,'border-red-700':namecontrol?.invalid && namecontrol?.touched}" type="text"formControlName="name" id="name" class="block rounded-t-lg text-gray-900 px-2.5 pb-2.5 pt-5 w-full text-sm text-heading bg-neutral-secondary-medium  border-gray-300 border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " />
-          <label [class]="{'text-green-700':namecontrol?.valid ,'text-red-700':namecontrol?.invalid && namecontrol?.touched}" for="name" class="absolute text-gray-500 font-semibold text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Name</label>
-       
-          @if(namecontrol?.errors && registerForm.get('name')?.touched){
-              <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
-                <span class="sr-only">Danger</span>
-                <div>
-                  <ul class="mt-1.5 list-disc list-inside">
-                    @if(namecontrol?.getError('required')){
-                      <li>Name is required</li>
-                    }
-                     @if(namecontrol?.getError('minlength')){
-                        <li>Name must be at least 3 characters.</li>
-                     } 
-                      @if(namecontrol?.getError('maxlength')){
-                         <li>Name cannot exceed 20 characters.</li>
-                      }
-                  </ul>
-                </div>
-              </div>
+<section class="min-h-screen pt-24 pb-12 flex items-center justify-center bg-gradient-to-br from-green-50 to-emerald-100">
+  <div class="container max-w-2xl">
 
-           }
+    <div class="glass p-8 md:p-12 shadow-2xl relative overflow-hidden">
+      <!-- Decorative element -->
+      <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-green-200/50 rounded-full blur-3xl"></div>
+
+      <div class="text-center mb-10 relative z-10">
+        <h1 class="text-3xl font-black text-slate-800 mb-2">Create Account</h1>
+        <p class="text-slate-500">Join FreshCart today and start shopping the best deals</p>
       </div>
-      <div class="relative mb-3">
-         @let emailcontrol= registerForm.get('email');
-          <input [class]="{'border-green-700':emailcontrol?.valid ,'border-red-700':emailcontrol?.invalid && emailcontrol?.touched}" type="email" formControlName="email" id="email" class="block rounded-t-lg text-gray-900 px-2.5 pb-2.5 pt-5 w-full text-sm text-heading bg-neutral-secondary-medium  border-gray-300 border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " />
-          <label [class]="{'text-green-700':emailcontrol?.valid ,'text-red-700':emailcontrol?.invalid && emailcontrol?.touched}" for="email" class="absolute text-gray-500 font-semibold text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Email</label>
-         
-          @if(emailcontrol?.errors&& emailcontrol?.touched){
-              <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
-                <span class="sr-only">Danger</span>
-                <div>
-                  <ul class="mt-1.5 list-disc list-inside">
-                    @if(emailcontrol?.getError('required')){
-                      <li>Email is required</li>
 
-                    }
-                     @if(emailcontrol?.getError('email')){
-                        <li>Make sure to include '@' and a domain (like .com)</li>
-                     } 
-                    
-                  </ul>
-                </div>
+      <form [formGroup]="registerForm" (ngSubmit)="submitform()" class="space-y-5 relative z-10">
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- Name Field -->
+          <div class="space-y-1">
+            @let namecontrol = registerForm.get('name');
+            <label for="name" class="text-sm font-bold text-slate-700 ml-1">Full Name</label>
+            <div class="relative">
+              <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <input [class.border-red-500]="namecontrol?.invalid && namecontrol?.touched"
+                     [class.border-green-500]="namecontrol?.valid && namecontrol?.touched"
+                     type="text" formControlName="name" id="name"
+                     class="input-field !pl-11" placeholder="John Doe" />
+            </div>
+            @if(namecontrol?.errors && namecontrol?.touched){
+              <div class="text-red-500 text-[10px] mt-1 ml-1 flex flex-col gap-0.5">
+                @if(namecontrol?.getError('required')){ <span>Name is required</span> }
+                @if(namecontrol?.getError('minlength')){ <span>Minimum 3 characters</span> }
               </div>
-
-           }
-      
-      </div>
-     <div class="mb-3">
-        
-        <!-- INPUT WRAPPER -->
-        <div class="relative">
-          @let passwordcontrol = registerForm.get('password');
-
-          <input
-            [class]="{'border-green-700':passwordcontrol?.valid ,'border-red-700':passwordcontrol?.invalid && passwordcontrol?.touched}"
-            [type]="flag ? 'password' : 'text'"
-            formControlName="password"
-             placeholder=" "
-            class="block rounded-t-lg text-gray-900 px-2.5 pb-2.5 pt-5 w-full text-sm text-heading bg-neutral-secondary-medium  border-gray-300 border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
-          />
-
-          <label
-          [class]="{'text-green-700':passwordcontrol?.valid ,'text-red-700':passwordcontrol?.invalid && passwordcontrol?.touched}"
-             class="absolute text-gray-500 font-semibold text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto"
-          >
-            Password
-          </label>
-
-          <!-- 👁️ EYE ICON -->
-          <button
-            type="button"
-            (click)="togglePasswordflag()"
-            class="absolute top-1/2 end-4 -translate-y-1/2
-                  cursor-pointer text-gray-500 hover:text-gray-800"
-          >
-            @if (flag) {
-              <i class="fas fa-eye"></i>
-            } @else {
-              <i class="fas fa-eye-slash"></i>
             }
-          </button>
+          </div>
+
+          <!-- Email Field -->
+          <div class="space-y-1">
+            @let emailcontrol = registerForm.get('email');
+            <label for="email" class="text-sm font-bold text-slate-700 ml-1">Email Address</label>
+            <div class="relative">
+              <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <input [class.border-red-500]="emailcontrol?.invalid && emailcontrol?.touched"
+                     [class.border-green-500]="emailcontrol?.valid && emailcontrol?.touched"
+                     type="email" formControlName="email" id="email"
+                     class="input-field !pl-11" placeholder="name@example.com" />
+            </div>
+            @if(emailcontrol?.errors && emailcontrol?.touched){
+              <div class="text-red-500 text-[10px] mt-1 ml-1">
+                @if(emailcontrol?.getError('required')){ <span>Email is required</span> }
+                @if(emailcontrol?.getError('email')){ <span>Enter a valid email</span> }
+              </div>
+            }
+          </div>
         </div>
 
-        
-        @if (passwordcontrol?.errors && passwordcontrol?.touched) {
-          <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
-              <ul class="mt-1.5 list-disc list-inside">
-                    @if(passwordcontrol?.getError('required')){
-                      <li>Password is required</li>
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- Password Field -->
+          <div class="space-y-1">
+            @let passwordcontrol = registerForm.get('password');
+            <label for="password" class="text-sm font-bold text-slate-700 ml-1">Password</label>
+            <div class="relative">
+              <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <input [class.border-red-500]="passwordcontrol?.invalid && passwordcontrol?.touched"
+                     [class.border-green-500]="passwordcontrol?.valid && passwordcontrol?.touched"
+                     [type]="flag ? 'password' : 'text'"
+                     formControlName="password" id="password"
+                     class="input-field !pl-11" placeholder="••••••••" />
+              <button type="button" (click)="togglePasswordflag()"
+                      class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer">
+                <i class="fas" [class.fa-eye]="flag" [class.fa-eye-slash]="!flag"></i>
+              </button>
+            </div>
+            @if(passwordcontrol?.errors && passwordcontrol?.touched){
+              <div class="text-red-500 text-[10px] mt-1 ml-1">
+                @if(passwordcontrol?.getError('pattern')){ <span>Invalid format (e.g. Abc123@)</span> }
+              </div>
+            }
+          </div>
 
-                    }
-                     @if(passwordcontrol?.getError('pattern')){
-                        <li> Invalid password format</li>
-                     } 
-                    
-              </ul>
+          <!-- Confirm Password Field -->
+          <div class="space-y-1">
+            @let repasswordcontrol = registerForm.get('rePassword');
+            <label for="repassword" class="text-sm font-bold text-slate-700 ml-1">Confirm Password</label>
+            <div class="relative">
+              <i class="fas fa-shield-check absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <input [class.border-red-500]="(registerForm.getError('mismatch') || repasswordcontrol?.invalid) && repasswordcontrol?.touched"
+                     [class.border-green-500]="!registerForm.getError('mismatch') && repasswordcontrol?.valid && repasswordcontrol?.touched"
+                     type="password" formControlName="rePassword" id="repassword"
+                     class="input-field !pl-11" placeholder="••••••••" />
+            </div>
+            @if(registerForm.getError('mismatch') && repasswordcontrol?.touched){
+              <div class="text-red-500 text-[10px] mt-1 ml-1">
+                <span>Passwords do not match</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Phone Field -->
+        <div class="space-y-1">
+          @let phonecontrol = registerForm.get('phone');
+          <label for="phone" class="text-sm font-bold text-slate-700 ml-1">Phone Number</label>
+          <div class="relative">
+            <i class="fas fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input [class.border-red-500]="phonecontrol?.invalid && phonecontrol?.touched"
+                   [class.border-green-500]="phonecontrol?.valid && phonecontrol?.touched"
+                   type="tel" formControlName="phone" id="phone"
+                   class="input-field !pl-11" placeholder="01XXXXXXXXX" />
+          </div>
+          @if(phonecontrol?.errors && phonecontrol?.touched){
+            <div class="text-red-500 text-[10px] mt-1 ml-1">
+              @if(phonecontrol?.getError('pattern')){ <span>Enter a valid Egyptian phone number</span> }
+            </div>
+          }
+        </div>
+
+        <!-- Error/Success Messages -->
+        @if(msgError) {
+          <div class="bg-red-50 text-red-600 p-4 rounded-xl text-sm border border-red-100 flex gap-3">
+            <i class="fas fa-triangle-exclamation mt-0.5"></i>
+            <p>{{ msgError }}</p>
+          </div>
+        }
+        @if (msgSuccess) {
+          <div class="bg-green-50 text-green-600 p-4 rounded-xl text-sm border border-green-100 flex gap-3">
+            <i class="fas fa-circle-check mt-0.5"></i>
+            <p>Registration successful! Redirecting to login...</p>
           </div>
         }
 
-      </div>
-
-      <div class="relative mb-3">
-        @let repasswordcontrol=registerForm.get('rePassword');
-          <input [class]="{'border-green-700':repasswordcontrol?.valid ,'border-red-700':repasswordcontrol?.invalid && repasswordcontrol?.touched}" type="password" formControlName="rePassword"  id="repassword" class="block rounded-t-lg text-gray-900 px-2.5 pb-2.5 pt-5 w-full text-sm text-heading bg-neutral-secondary-medium  border-gray-300 border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " />
-          <label [class]="{'text-green-700':repasswordcontrol?.valid ,'text-red-700':repasswordcontrol?.invalid && repasswordcontrol?.touched}" for="repassword" class="absolute text-gray-500 font-semibold text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">confirmPassword</label>
-          @if(registerForm.getError('mismatch')&& repasswordcontrol?.touched){
-              <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
-                <span class="sr-only">Danger</span>
-                <div>
-                  <ul class="mt-1.5 list-disc list-inside">
-                    <li>Password confirmation is incorrect</li>  
-                  </ul>
-                </div>
-              </div>  
+        <button class="btn !w-full !py-4 shadow-lg shadow-green-200 flex items-center justify-center gap-3 disabled:opacity-70"
+                type="submit" [disabled]="isLoading">
+          @if(isLoading) {
+            <i class="fa-solid fa-spinner animate-spin"></i> Creating Account...
+          } @else {
+            Register Now
           }
+        </button>
+
+        <div class="text-center pt-4 border-t border-slate-100">
+          <p class="text-slate-500 text-sm">
+            Already have an account?
+            <a routerLink="/login" class="font-bold text-green-600 hover:text-green-800 transition-colors">
+              Sign In
+            </a>
+          </p>
         </div>
-      <div class="relative mb-3">
-           @let phonecontrol=registerForm.get('phone');
-          <input [class]="{'border-green-700':phonecontrol?.valid ,'border-red-700':phonecontrol?.invalid && phonecontrol?.touched}" type="tel"formControlName="phone" id="phone" class="block rounded-t-lg text-gray-900 px-2.5 pb-2.5 pt-5 w-full text-sm text-heading bg-neutral-secondary-medium  border-gray-300 border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " />
-          <label [class]="{'text-green-700':phonecontrol?.valid ,'text-red-700':phonecontrol?.invalid && phonecontrol?.touched}" for="phone" class="absolute text-gray-500 font-semibold text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Phone</label>
-       
-          @if(phonecontrol?.errors&& phonecontrol?.touched){
-              <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
-                <span class="sr-only">Danger</span>
-                <div>
-                  <ul class="mt-1.5 list-disc list-inside">
-                    @if(phonecontrol?.getError('required')){
-                      <li>phone is required</li>
 
-                    }
-                     @if(phonecontrol?.getError('pattern')){
-                        <li>It must start with <span class="text-black font-bold">010, 011, 012,</span> or <span class="text-black font-bold">015</span></li>
-                     } 
-                    
-                  </ul>
-                </div>
-              </div>
+      </form>
+    </div>
 
-           }
-      
-     
-      </div>
-            
-    <button  class="btn text-2xl font-sans cursor-pointer  disabled:cursor-not-allowed disabled:bg-gray-400 "  type="submit">
-      <span>Register</span>
-      @if(isLoading) {
-        <span>
-          <i class="fa-solid fa-spinner animate-spin"></i>
-        </span>
-      }
-        
-    </button>
-    
-   @if(msgError) {
-       <p class="text-red-900 bg-red-200 text-center p-3 mt-3 border-white rounded">{{msgError}}</p>
-   }
-   @if (msgSuccess) {
-     <p class="bg-green-500 text-white px-2 py-4 border">{{ msgSuccess }}</p>
-   }
-   
-  </form>
+  </div>
 </section>

@@ -38,29 +38,31 @@ export class Products implements OnInit {
   // categorylist:Categories[]=[]
 
   
+  hasError: boolean = false;
+  errorMessage: string = '';
+
   getAllProductData(pageNumber: number = 1): void {
     console.log('Fetching product data for page:', pageNumber);
-  
+    this.hasError = false;
+    this.errorMessage = '';
 
     this.allProduct.getAllProducts(pageNumber).subscribe({
       next: (res) => {
         console.log('Product API Success:', res);
-        console.log('Data:', res.data);
-        this.products = res.data
-      this.changeDetectorRef.detectChanges()
-
-        this.pageSize = res.metadata.limit
-        this.p = res.metadata.currentPage
-        this.total = res.results
-      
-
+        this.products = res.data;
+        this.hasError = false;
+        this.pageSize = res.metadata.limit;
+        this.p = res.metadata.currentPage;
+        this.total = res.results;
+        this.changeDetectorRef.detectChanges();
       },
       error: (err) => {
         console.error('Product API Error:', err);
-        
+        this.hasError = true;
+        this.errorMessage = err.error?.message || 'Failed to load products. Please check your connection.';
+        this.changeDetectorRef.detectChanges();
       }
-    })
-
+    });
   }
 
 

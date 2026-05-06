@@ -1,37 +1,99 @@
-<footer class="bg-gray-200 py-10">
-  <div class="w-11/12 mx-auto">
-    <h2 class="m-0 text-2xl">Get The FreshCart App</h2>
-    <p class="text-gray-500 text-sm">
-      We Will Send You a Link, Open it on Your Phone to download the app
+<footer style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #14532d 100%);">
+  <div class="container py-14">
+
+    <!-- Newsletter row -->
+    <div class="glass p-8 mb-10 rounded-2xl" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1);">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <h2 class="text-white text-2xl font-bold mb-1">Get The FreshCart App</h2>
+          <p class="text-slate-400 text-sm max-w-sm">
+            We'll send you a link — open it on your phone to download the app and shop on the go.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 flex-1 max-w-lg">
+          <input type="email" placeholder="Your email address…"
+                 class="flex-1 px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400
+                        focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all" />
+          <button class="btn-main whitespace-nowrap">
+            <i class="fas fa-paper-plane"></i> Share Link
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <hr style="border-color: rgba(255,255,255,0.08);" class="mb-10" />
+
+    <!-- Links grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+      <div>
+        <h3 class="text-green-400 font-semibold text-sm uppercase tracking-widest mb-4">Shop</h3>
+        <ul class="space-y-2 text-slate-400 text-sm">
+          <li><a routerLink="/product" class="hover:text-green-400 transition-colors">All Products</a></li>
+          <li><a routerLink="/categorise" class="hover:text-green-400 transition-colors">Categories</a></li>
+          <li><a routerLink="/brands" class="hover:text-green-400 transition-colors">Brands</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-green-400 font-semibold text-sm uppercase tracking-widest mb-4">Account</h3>
+        <ul class="space-y-2 text-slate-400 text-sm">
+          <li><a routerLink="/login" class="hover:text-green-400 transition-colors">Login</a></li>
+          <li><a routerLink="/register" class="hover:text-green-400 transition-colors">Register</a></li>
+          <li><a routerLink="/cart" class="hover:text-green-400 transition-colors">My Cart</a></li>
+          <li><a routerLink="/allorders" class="hover:text-green-400 transition-colors">My Orders</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-green-400 font-semibold text-sm uppercase tracking-widest mb-4">Support</h3>
+        <ul class="space-y-2 text-slate-400 text-sm">
+          <li><a href="#" class="hover:text-green-400 transition-colors">Help Center</a></li>
+          <li><a href="#" class="hover:text-green-400 transition-colors">Contact Us</a></li>
+          <li><a href="#" class="hover:text-green-400 transition-colors">Return Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-green-400 font-semibold text-sm uppercase tracking-widest mb-4">Follow Us</h3>
+        <div class="flex gap-3 mt-1">
+          <a href="#" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 text-slate-300
+                             hover:bg-green-500 hover:text-white transition-all duration-200">
+            <i class="fa-brands fa-facebook-f text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 text-slate-300
+                             hover:bg-green-500 hover:text-white transition-all duration-200">
+            <i class="fa-brands fa-instagram text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 text-slate-300
+                             hover:bg-green-500 hover:text-white transition-all duration-200">
+            <i class="fa-brands fa-twitter text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 text-slate-300
+                             hover:bg-green-500 hover:text-white transition-all duration-200">
+            <i class="fa-brands fa-linkedin-in text-sm"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment + App row -->
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-8"
+         style="border-top: 1px solid rgba(255,255,255,0.08);">
+      <div class="flex items-center gap-3">
+        <span class="text-slate-500 text-xs uppercase tracking-widest">Payment partners</span>
+        <img src="/images/amazon-pay.png"              width="44" alt="Amazon Pay" class="opacity-70 hover:opacity-100 transition-opacity" />
+        <img src="/images/American-Express-Color.png"  width="44" alt="Amex"       class="opacity-70 hover:opacity-100 transition-opacity" />
+        <img src="/images/paypal.png"                  width="44" alt="PayPal"     class="opacity-70 hover:opacity-100 transition-opacity" />
+        <img src="/images/mastercard.webp"             width="44" alt="Mastercard" class="opacity-70 hover:opacity-100 transition-opacity" />
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-slate-500 text-xs uppercase tracking-widest">Get the app</span>
+        <img src="/images/get-google-play.png"  width="110" alt="Google Play" class="opacity-70 hover:opacity-100 transition-opacity rounded-lg" />
+        <img src="/images/get-apple-store.png"  width="110" alt="App Store"   class="opacity-70 hover:opacity-100 transition-opacity rounded-lg" />
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <p class="text-center text-slate-600 text-xs mt-8">
+      © {{ currentYear }} FreshCart — All rights reserved. Made with <i class="fas fa-heart text-green-500"></i>
     </p>
-
-    <div class="flex items-center gap-3 text-nowrap">
-      <input
-        type="text"
-        class="w-full rounded-lg border-gray-300"
-        placeholder="Email"
-      />
-      <button class="btn-main">Share App Link</button>
-    </div>
-
-    <hr />
-
-    <div class="pay-details md:flex justify-between items-center my-5">
-      <div class="flex items-center gap-2">
-        <h3 class="text-sm m-0">Payment partners</h3>
-        <img src="/images/amazon-pay.png" width="50px" alt="" />
-        <img src="/images/American-Express-Color.png" width="50px" alt="" />
-        <img src="/images/paypal.png" width="50px" alt="" />
-        <img src="/images/mastercard.webp" width="50px" alt="" />
-      </div>
-
-      <div class="flex items-center gap-2">
-        <h3 class="h6 m-0">Get Deliveries with FreshCart</h3>
-        <img src="/images/get-google-play.png" width="100px" alt="" />
-        <img src="/images/get-apple-store.png" width="100px" alt="" />
-      </div>
-    </div>
   </div>
 </footer>
-
-

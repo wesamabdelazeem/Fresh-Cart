@@ -1,27 +1,41 @@
-<section class="container">
-  <h2 class="capitalize font-bold text-green-700 text-center text-2xl mt-14">
-    all brands
-  </h2>
-  <div
-    class="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-1 gap-10 top-10 relative mb-12"
-  >
-    @for (brand of brandslist ; track brand._id) {
+<section class="py-16 pt-24">
+  <div class="container">
 
-    <div
-      class="card border border-gray-300 rounded-lg shadow-sm cursor-pointer"
-    >
-      <div class="">
-        <img
-          class="rounded-t-lg w-full"
-          [src]="brand.image"
-          [alt]="brand.name"
-        />
-      </div>
-      <div class="body font-thin text-gray-600 text-center text-xl p-5">
-        <h3>{{ brand.name }}</h3>
-      </div>
+    <div class="text-center mb-12">
+      <span class="badge-green mb-2">Our Partners</span>
+      <h2 class="section-title">All Brands</h2>
     </div>
 
+    @if (hasError) {
+      <div class="py-20 text-center glass">
+        <i class="fas fa-exclamation-triangle text-4xl text-amber-500 mb-4"></i>
+        <h3 class="text-xl font-bold text-slate-800 mb-2">Oops! Something went wrong</h3>
+        <p class="text-slate-500 mb-6">{{ errorMessage }}</p>
+        <button (click)="getdatabrand()" class="btn-main">
+          <i class="fas fa-sync-alt mr-2"></i> Retry
+        </button>
+      </div>
+    } @else {
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        @for (brand of brandslist; track brand._id) {
+          <div class="glass p-6 text-center group hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer">
+            <div class="mb-4 overflow-hidden rounded-xl">
+              <img [src]="brand.image" [alt]="brand.name"
+                   class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-110" />
+            </div>
+            <h3 class="font-bold text-slate-700 group-hover:text-green-600 transition-colors">{{ brand.name }}</h3>
+          </div>
+        } @empty {
+          <!-- Skeletons -->
+          @for(i of [1,2,3,4,5,6,7,8,9,10]; track i) {
+            <div class="glass p-6 animate-pulse">
+              <div class="w-full h-32 bg-gray-200 rounded-xl mb-4"></div>
+              <div class="h-4 bg-gray-200 rounded w-1/2 mx-auto"></div>
+            </div>
+          }
+        }
+      </div>
     }
+
   </div>
 </section>

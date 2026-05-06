@@ -1,46 +1,81 @@
-
-
-
-<section class="py-5">
-    
-         <owl-carousel-o [options]="mainOptions">
-            
-            <ng-template carouselSlide>
-                <img src="/images/ms-1.avif" alt="">
-            </ng-template>  
-            <ng-template carouselSlide>
-                <img src="/images/ms-2.avif" alt="">
-            </ng-template>  
-            <ng-template carouselSlide>
-                <img src="/images/ms-3.avif" alt="">
-            </ng-template>
-             <ng-template carouselSlide>
-                <img src="/images/ms-4.avif" alt="">
-            </ng-template>  
-        </owl-carousel-o>
-    
+<!-- ─── Hero Carousel ─────────────────────────────────────── -->
+<section class="pt-5">
+  <div class="relative overflow-hidden">
+    <owl-carousel-o [options]="mainOptions">
+      @for(slide of heroSlides; track slide.src) {
+      <ng-template carouselSlide>
+        <div class="relative">
+          <img [src]="slide.src" [alt]="slide.alt" class="w-full object-cover" style="max-height: 480px;" />
+          <!-- Gradient overlay -->
+          <div class="absolute inset-0"
+            style="background: linear-gradient(90deg, rgba(0,0,0,0.45) 0%, transparent 60%);"></div>
+          <!-- CTA text on slide -->
+          <!-- <div class="absolute inset-0 flex flex-col justify-center ps-10 md:ps-16">
+            <span class="badge-green mb-3 w-fit">Fresh Deals</span>
+            <h2 class="text-white text-3xl md:text-5xl font-extrabold leading-tight drop-shadow-lg mb-3">
+                Shop Smarter,<br/>Live Better.
+              </h2>
+            <a routerLink="/product"
+              class="inline-flex items-center gap-2 px-6 py-3 mt-2 w-fit rounded-xl font-semibold text-sm
+                        bg-white text-green-700 shadow-lg hover:bg-green-700 hover:text-white transition-all duration-300">
+              <i class="fas fa-arrow-right"></i> Browse Products
+            </a>
+          </div> -->
+        </div>
+      </ng-template>
+      }
+    </owl-carousel-o>
+  </div>
 </section>
 
+<!-- ─── Popular Categories ────────────────────────────────── -->
+<app-popular-catecory />
 
+<!-- ─── Popular Products ──────────────────────────────────── -->
+<section class="popular_product py-16">
+  <div class="container">
 
-<app-popular-catecory/>
-
-
-
-
-
-<section class="popular_product py-10">
-
-    <div class="container">
-        <h2 class=" text-gray-800 text-5xl pb-10 ">Popular Product</h2>
-        <div class="card grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            @for (product of products.slice(0, 12); track product.id) {
-               
-                <app-card  [product]="product"/>
-                 
-            }
-
-        </div>
+    <!-- Section header -->
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <!-- <span class="badge-green mb-2">Trending Now</span> -->
+        <h2 class="section-title">Popular Products</h2>
+      </div>
+      <a routerLink="/product" class="text-green-700 font-semibold text-sm flex items-center gap-1
+                hover:text-green-900 transition-colors duration-200">
+        View All <i class="fas fa-arrow-right text-xs"></i>
+      </a>
     </div>
 
+    <!-- Products grid -->
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      @if (hasError) {
+      <div class="col-span-full py-20 text-center glass">
+        <i class="fas fa-exclamation-triangle text-4xl text-amber-500 mb-4"></i>
+        <h3 class="text-xl font-bold text-slate-800 mb-2">Oops! Something went wrong</h3>
+        <p class="text-slate-500 mb-6">{{ errorMessage }}</p>
+        <button (click)="getAllProductData()" class="btn-main">
+          <i class="fas fa-sync-alt mr-2"></i> Retry
+        </button>
+      </div>
+      } @else {
+      @for (product of products.slice(0, 12); track product.id) {
+      <app-card [product]="product" />
+      }
+      @empty {
+      <!-- Skeleton loaders while loading -->
+      @for(i of [1,2,3,4,5,6,7,8]; track i) {
+      <div class="rounded-2xl overflow-hidden bg-white shadow-md animate-pulse">
+        <div class="h-60 bg-gray-200"></div>
+        <div class="p-4 space-y-3">
+          <div class="h-3 bg-gray-200 rounded w-3/4"></div>
+          <div class="h-3 bg-gray-200 rounded w-1/2"></div>
+          <div class="h-8 bg-gray-200 rounded mt-4"></div>
+        </div>
+      </div>
+      }
+      }
+      }
+    </div>
+  </div>
 </section>

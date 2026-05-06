@@ -1,25 +1,67 @@
-<section class="popular_product py-16">
+<section class="py-16 pt-24">
+  <div class="container">
 
-    <div class="container">
-        <input type="search" class="block w-[80%] mx-auto rounded p-2 my-4 border border-green-800 text-gray-800 focus:outline-non focus:border-blue-500 focus:ring-2 focus:ring-blue-400"  [(ngModel)]="text" placeholder="Serach product list ...">
-        <h2 class=" text-gray-800 text-3xl pb-10 ">Product List:</h2>
-        <div class="card grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            @for (product of products | paginate: { id: 'foo',itemsPerPage: pageSize,currentPage: p,totalItems: total } | search:text; track product.id) {
-
-                    <app-card [product]="product"/>
-                      
-            }
-            
-        </div>
-        <div class="flex justify-center mt-6">
-            <pagination-controls   id="foo" (pageChange)="getAllProductData($event)">
-            </pagination-controls >
-        </div>
-        
-        
-        
+    <div class="text-center mb-12">
+      <span class="badge-green mb-2">Our Collection</span>
+      <h2 class="section-title">All Products</h2>
     </div>
-        
 
+    <!-- Search bar -->
+    <div class="max-w-2xl mx-auto mb-12">
+      <div class="relative">
+        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input type="search"
+               class="input-field !pl-12 !py-4 shadow-sm"
+               [(ngModel)]="text"
+               placeholder="Search product list..." />
+      </div>
+    </div>
+
+    @if (hasError) {
+      <div class="py-20 text-center glass">
+        <i class="fas fa-exclamation-triangle text-4xl text-amber-500 mb-4"></i>
+        <h3 class="text-xl font-bold text-slate-800 mb-2">Oops! Something went wrong</h3>
+        <p class="text-slate-500 mb-6">{{ errorMessage }}</p>
+        <button (click)="getAllProductData(p)" class="btn-main">
+          <i class="fas fa-sync-alt mr-2"></i> Retry
+        </button>
+      </div>
+    } @else {
+      <!-- Products grid -->
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        @for (product of products | paginate: { id: 'foo', itemsPerPage: pageSize, currentPage: p, totalItems: total } | search:text; track product.id) {
+          <app-card [product]="product"/>
+        } @empty {
+          <!-- Skeletons if still loading or no results -->
+          @if (text) {
+            <div class="col-span-full py-20 text-center glass">
+              <i class="fas fa-search text-4xl text-slate-300 mb-4"></i>
+              <h3 class="text-xl font-bold text-slate-800 mb-2">No products found</h3>
+              <p class="text-slate-500">We couldn't find any products matching "{{ text }}".</p>
+            </div>
+          } @else {
+            @for(i of [1,2,3,4,5,6,7,8]; track i) {
+              <div class="rounded-2xl overflow-hidden bg-white shadow-md animate-pulse">
+                <div class="h-60 bg-gray-200"></div>
+                <div class="p-4 space-y-3">
+                  <div class="h-3 bg-gray-200 rounded w-3/4"></div>
+                  <div class="h-3 bg-gray-200 rounded w-1/2"></div>
+                  <div class="h-8 bg-gray-200 rounded mt-4"></div>
+                </div>
+              </div>
+            }
+          }
+        }
+      </div>
+
+      <!-- Pagination -->
+      <div class="flex justify-center mt-12">
+        <pagination-controls id="foo"
+                             (pageChange)="getAllProductData($event)"
+                             class="custom-pagination">
+        </pagination-controls>
+      </div>
+    }
+
+  </div>
 </section>
-

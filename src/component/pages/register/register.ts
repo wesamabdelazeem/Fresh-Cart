@@ -57,7 +57,7 @@ export class Register implements OnInit{
         Validators.required,
         Validators.pattern(/^01[0125][0-9]{8}$/),
       ]),
-    },{validators:this.confirmPassword},
+    },
   )
   }
 

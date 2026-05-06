@@ -43,20 +43,22 @@ export class Checkout implements OnInit {
   });
 }
 
-  paymentByVisa(){
+  paymentByVisa() {
     console.log('Payment By Visa');
-        if(this.checkOutForm.valid){
-          console.log('payment Visa'+this.checkOutForm.value)
-          this.cartServices.Checkoutsession(this.id,this.checkOutForm.value).subscribe({
-            next:(res)=>{
-              if(res.status==='success'){
-
-                window.open(res.session.url,'_self')
-
-              }
-            }
-          })
+    if (this.checkOutForm.valid) {
+      this.cartServices.Checkoutsession(this.id, this.checkOutForm.value).subscribe({
+        next: (res) => {
+          if (res.status === 'success') {
+            window.open(res.session.url, '_self');
+          }
+        },
+        error: (err) => {
+          console.error('Visa payment error:', err);
         }
+      });
+    } else {
+      this.checkOutForm.markAllAsTouched();
+    }
   }
 
   PaymentByCash() {

@@ -15,41 +15,22 @@ export class CartServices {
   countNumber:BehaviorSubject<number>=new BehaviorSubject(0)
 
   
-myHeaders:object={
-        headers: {
-          token: this.cookieService.get('token')
-        }
-      }
   getcartApi(id: string): Observable<any> {
-    return this.httpClient.post(environment.baseUrl + 'cart',
-      {
-        productId: id
-      },
-      
-
-    )
-
+    return this.httpClient.post(environment.baseUrl + 'cart', { productId: id });
   }
 
   getLoggedInUserApi(): Observable<any> {
-    return this.httpClient.get(environment.baseUrl + 'cart',)
+    return this.httpClient.get(environment.baseUrl + 'cart');
   }
 
-  removeSpicifcCartItem(id: string): Observable<any> {
-
-    return this.httpClient.delete(environment.baseUrl + `cart/${id}`,)
+  removeSpecificCartItem(id: string): Observable<any> {
+    return this.httpClient.delete(environment.baseUrl + `cart/${id}`);
   }
 
-
-  updatespicifcCartItem(id:string,count:number):Observable<any>{
-
-    return this.httpClient.put(environment.baseUrl + `cart/${id}`,
-      {
-          count: count,
-      },
-        
-    )
-
+  updateSpecificCartItem(id: string, count: number): Observable<any> {
+    return this.httpClient.put(environment.baseUrl + `cart/${id}`, {
+      count: count,
+    });
   }
 
 

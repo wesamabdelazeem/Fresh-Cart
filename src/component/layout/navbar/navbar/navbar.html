@@ -1,142 +1,83 @@
+<nav class="fixed z-50 top-0 right-0 left-0 transition-all duration-300"
+  style="background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(22,163,74,0.15); box-shadow: 0 4px 24px rgba(22,163,74,0.08);">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto py-3 px-5">
 
-<nav
-  class="bg-gray-200 border-gray-200 fixed z-50 top-0 right-0 left-0 shadow"
->
-  <div
-    class="max-w-screen-full flex flex-wrap items-center justify-between mx-auto py-2 px-4"
-  >
-    <a routerLink="/home">
-      <img src="/images/freshcart-logo.svg" alt="" />
+    <!-- Logo -->
+    <a routerLink="/home" class="flex items-center gap-2 group">
+      <img src="/images/freshcart-logo.svg" alt="FreshCart"
+        class="h-9 transition-transform duration-300 group-hover:scale-105" />
     </a>
-    <button
-      data-collapse-toggle="navbar-default"
-      (click)="toggleMenu()"
 
-      type="button"
-      class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
-      aria-controls="navbar-default"
-      aria-expanded="false"
-    >
+    <!-- Mobile hamburger -->
+    <button (click)="toggleMenu()" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-green-700 rounded-xl md:hidden
+                   hover:bg-green-50 focus:outline-none focus:ring-2 focus:ring-green-300 transition-all duration-200"
+      aria-controls="navbar-default" [attr.aria-expanded]="!isMenuHidden">
       <span class="sr-only">Open main menu</span>
-      <svg
-        class="w-5 h-5"
-        aria-hidden="true"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 17 14"
-      >
-        <path
-          stroke="currentColor"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M1 1h15M1 7h15M1 13h15"
-        />
+      <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M1 1h15M1 7h15M1 13h15" />
       </svg>
     </button>
-    <div class="hidden w-full flex-grow md:flex md:w-auto" id="navbar-default" [class.hidden]="isMenuHidden">
-      @if(islogin()){
-      <ul
-        class="ml-1 flex flex-col p-4 md:p-0 mt-4 border border-gray-100 rounded-lg md:flex-row md:space-x-2 rtl:space-x-reverse md:mt-0 md:border-0 bg-gray-200"
-      >
-        <li>
-          <a
-            routerLink="/home"
-            routerLinkActive="bg-green-700 text-white"
-            class="block py-2 pt-3 px-3 xl:text-gray-800 rounded-sm"
-            aria-current="page"
-            >Home</a
-          >
-        </li>
 
+    <!-- Nav links + actions -->
+    <div id="navbar-default" [class.hidden]="isMenuHidden"
+      class="hidden w-full md:flex md:w-auto md:items-center md:gap-2">
+
+      <!-- Main nav links (authenticated) -->
+      @if(islogin()) {
+      <ul class="flex flex-col md:flex-row md:items-center gap-1 p-4 md:p-0 mt-4 md:mt-0">
+        @for(link of navLinks; track link.path) {
         <li>
-          <a
-            routerLink="/product"
-            routerLinkActive="bg-green-700 text-gray-50"
-            class="block py-2 pt-3 px-3 xl:text-gray-800 rounded-sm"
-            aria-current="page"
-            >Products</a
-          >
+          <a [routerLink]="link.path" routerLinkActive="bg-green-600 text-white shadow-md" class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-600 text-slate-700
+                        hover:bg-green-50 hover:text-green-700 transition-all duration-200">
+            <!-- <i [class]="link.icon + ' text-xs'"></i> -->
+            {{ link.label }}
+          </a>
         </li>
-        <li>
-          <a
-            routerLink="/categorise"
-            routerLinkActive="bg-green-700 text-gray-50"
-            class="block py-2 pt-3 px-3 xl:text-gray-800 rounded-sm"
-            aria-current="page"
-            >Categories</a
-          >
-        </li>
-        <li>
-          <a
-            routerLink="/brands"
-            routerLinkActive="bg-green-700 text-gray-50"
-            class="block py-2 pt-3 px-3 xl:text-gray-800 rounded-sm"
-            aria-current="page"
-            >Brands</a
-          >
-        </li>
+        }
       </ul>
       }
 
-      <ul
-        class="ms-auto flex flex-col p-4 md:p-0 mt-4 rounded-lg md:flex md:flex-row flex-wrap md:space-x-1 rtl:space-x-reverse md:mt-0 md:border-0 bg-gray-200"
-      >
-        @if(!islogin()){
-        <li role="button">
-          <a
-            routerLink="/login"
-            routerLinkActive="bg-green-700 text-gray-50"
-            class="block py-2  px-3 xl:text-gray-700 rounded-sm"
-            aria-current="page"
-            >Login</a
-          >
+      <!-- Auth / user actions -->
+      <ul class="flex flex-col md:flex-row md:items-center gap-1 p-4 md:p-0 mt-2 md:mt-0 md:ms-auto">
+        @if(!islogin()) {
+        <li>
+          <a routerLink="/login" class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-slate-700
+                      hover:bg-green-50 hover:text-green-700 transition-all duration-200">
+            <i class="fas fa-sign-in-alt text-xs"></i> Login
+          </a>
         </li>
-        <li role="button">
-          <a
-            routerLink="/register"
-            routerLinkActive="bg-green-700 text-gray-50"
-            class="block py-2 px-3 xl:text-gray-700 rounded-sm"
-            aria-current="page"
-            >Register</a
-          >
+        <li>
+          <a routerLink="/register" class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white
+                      bg-gradient-to-r from-green-600 to-emerald-500 shadow-md
+                      hover:shadow-lg hover:scale-105 transition-all duration-200">
+            <i class="fas fa-user-plus text-xs"></i> Register
+          </a>
         </li>
         } @else {
-          
-          
-             <!-- <li><a href=""><i class="fa-brands fa-square-twitter text-gray-700 block pt-3 py-2 px-[5px]  rounded-lg text-lg pt-4"></i></a></li>
-            <li><a href=""><i class="fa-brands fa-facebook text-gray-700 block py-2 px-[5px] rounded-lg text-lg pt-4"></i></a></li>
-            <li><a href=""><i class="fa-brands fa-instagram text-gray-700 block py-2 px-[5px] rounded-lg text-lg pt-4"></i></a></li>
-            <li><a href=""><i class="fa-brands fa-linkedin text-gray-700 block py-2 px-[5px] rounded-lg text-lg pt-4"></i></a></li>
-            -->
-             <li>
-          <a
-            routerLink="/cart"
-            routerLinkActive="text-green-700 "
-            class="block pt-3 py-2 px-3 text-3xl md:text-xl text-gray-700 rounded-sm  md:p-1  hover:text-green-800 transition-colors duration-200 relative"
-            aria-current="page"
-            ><i class="fa-solid fa-cart-plus"></i>
-            <span class="absolute bg-green-700 text-white text-[10px] px-[3px] rounded-lg top-0 end-0 z-10 ">{{count}}</span>
-            <!-- <span
-              class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-green-600/20 ring-inset absolute top-0 left-0"
-              >{{ countnumer }}</span
-            > -->
+        <!-- Cart -->
+        <li>
+          <a routerLink="/cart" routerLinkActive="text-green-600" class="relative flex items-center gap-1 px-3 py-2 rounded-xl text-slate-600
+                      hover:bg-green-50 hover:text-green-700 transition-all duration-200">
+            <i class="fa-solid fa-cart-shopping text-xl"></i>
+            @if(count > 0) {
+            <span class="absolute -top-1 -end-1 flex h-5 w-5 items-center justify-center
+                             rounded-full bg-gradient-to-br from-green-500 to-emerald-600
+                             text-white text-[10px] font-bold animate-bounce shadow">
+              {{count}}
+            </span>
+            }
           </a>
         </li>
 
-        <li role="button">
-          <a
-            routerLink="/logout"
-            routerLinkActive="bg-green-700 text-gray-50"
-            class="block pt-3 py-2 px-3 text-3xl  md:text-xl text-gray-700 rounded-sm  md:p-1  hover:text-green-800 transition-colors duration-200 relative"
-            aria-current="page"
-            (click)="logOut()"
-            >LogOut</a
-          >
+        <!-- Logout -->
+        <li>
+          <button (click)="logOut()"
+            class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold
+                           text-red-600 hover:bg-red-50 transition-all duration-200 cursor-pointer border-0 bg-transparent">
+            <i class="fas fa-sign-out-alt text-xs"></i> Logout
+          </button>
         </li>
-       
-          
-         
         }
       </ul>
     </div>

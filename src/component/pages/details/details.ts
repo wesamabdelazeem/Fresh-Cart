@@ -5,10 +5,12 @@ import { Product } from '../../core/models/product';
 import { Detais } from './service/detais';
 import { CartServices } from '../cart/cart-services';
 import { ToastrService } from 'ngx-toastr';
+import { RouterLink } from '@angular/router';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-details',
-  imports: [],
+  imports: [RouterLink, DecimalPipe],
   templateUrl: './details.html',
   styleUrl: './details.css',
 })
@@ -42,39 +44,41 @@ getProductId():void{
 }
 
 
-getproductDetailes():void{
-  this.detais.getProductDetails(this.id).subscribe({
-    next:(res)=>{
-      console.log(res)
-      this.Details=res.data
-      this.changeDetectorRef.detectChanges()
-    },
-    error:(err)=>{
-      console.log(err)
-    }
-  })
-}
+  hasError: boolean = false;
 
-private readonly cartServices=inject(CartServices)
-  private readonly toastrService=inject(ToastrService)
+  getproductDetailes(): void {
+    this.detais.getProductDetails(this.id).subscribe({
+      next: (res) => {
+        console.log('Product details loaded:', res);
+        this.Details = res.data;
+        this.hasError = false;
+        this.changeDetectorRef.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading product details:', err);
+        this.hasError = true;
+        this.changeDetectorRef.detectChanges();
+      }
+    });
+  }
 
-  addproductItemTOCart(id:string):void{
+  private readonly cartServices = inject(CartServices);
+  private readonly toastrService = inject(ToastrService);
 
+  addproductItemTOCart(id: string): void {
     this.cartServices.getcartApi(id).subscribe({
-      next:(res)=>{
-        console.log(res)
-        this.cartServices.countNumber.next(res.numOfCartItems)
-        if(res.status==='success'){
-          this.toastrService.success(res.message,'Fresh Cart')
+      next: (res) => {
+        console.log('Added to cart:', res);
+        this.cartServices.countNumber.next(res.numOfCartItems);
+        if (res.status === 'success') {
+          this.toastrService.success(res.message, 'Fresh Cart');
         }
       },
-      error:(err)=>{
-        console.log(err)
-         if(err.status==='fail'){
-          this.toastrService.success(err.message,'Fresh Cart')
-        }
+      error: (err) => {
+        console.error('Error adding to cart:', err);
+        this.toastrService.error(err.error?.message || 'Failed to add item to cart', 'Fresh Cart');
       }
-    })
+    });
   }
 
 

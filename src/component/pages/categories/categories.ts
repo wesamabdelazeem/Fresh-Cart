@@ -23,17 +23,26 @@ ngOnInit(): void {
   this.getAllCtegoryData()
 }
 
-   getAllCtegoryData(){
+  hasError: boolean = false;
+  errorMessage: string = '';
 
+  getAllCtegoryData() {
+    this.hasError = false;
+    this.errorMessage = '';
+    
     this.categoriy.getAllCategory().subscribe({
-      next:(res)=>{
-        console.log(res)
-        this.CategoriesList=res.data
-        this.changeDetectorRef.detectChanges()
+      next: (res) => {
+        console.log('Categories loaded:', res);
+        this.CategoriesList = res.data;
+        this.hasError = false;
+        this.changeDetectorRef.detectChanges();
       },
-      error:(err)=>{
-        console.log(err)
+      error: (err) => {
+        console.error('Error loading categories:', err);
+        this.hasError = true;
+        this.errorMessage = err.error?.message || 'We couldn\'t load the categories at this time.';
+        this.changeDetectorRef.detectChanges();
       }
-    })
-   }
+    });
+  }
 }

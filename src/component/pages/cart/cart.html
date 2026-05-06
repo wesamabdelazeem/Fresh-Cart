@@ -1,48 +1,136 @@
-<section class="py-10 bg-gray-200">
-    <div class="container grid items-start sm:grid-cols-12 gap-6">
-        <div class="col-span-8 rounded-lg p-4 shadow ">
-            <div class="flex items-center space-x-2">
-                <h1 class="text-2xl text-gray-800">Cart</h1>
-                <span class="text-amber-600">{{cartDetails.products?.length}} Item</span>
-            </div>
-            @for (item of cartDetails.products; track item.product._id) {
-            <div class="bg-white  p-2 rounded shadow my-2 grid sm:grid-cols-12">
-                <div class="col-span-1">
-                    <img [src]="item.product.imageCover" class="w-full" [alt]="item.product.title">
-                </div>
-                <div class="col-span-11 flex items-center justify-between px-4">
-                    <div>
-                        <h3>{{item.product.title}}</h3>
-                        <div class="flex items-center space-x-4 my-3">
-                            <div
-                                class="flex items-center border border-gray-400 bg-gray-50 rounded-lg space-x-4 py-1 px-3">
-                                <button (click)="updatacountItemdata(item.product._id,item.count-1)" class="cursor-pointer border border-green-600 text-green-600  py-0 px-1 rounded-sm"><i class="fas fa-minus"></i></button>
-                                <p>{{item.count}}</p>
-                                <button (click)="updatacountItemdata(item.product._id,item.count+1)" class="cursor-pointer  border border-green-600 text-green-600 py-0 px-1 rounded-sm"><i class="fas fa-plus"></i></button>
-                            </div>
-                            <button  (click)="removeItem(item.product._id)"
-                                class="cursor-pointer   text-red-800  py-0 px-1 rounded-sm"><i
-                                    class="fas fa-trash-can "></i></button>
-                        </div>
-                    </div>
-                    <span>{{getItemTotal(item) |currency :'GBP'}} </span>
-                </div>
-            </div>
-            }
-        </div>
+<section class="py-16 pt-24">
+  <div class="container">
 
-
-
-        <div class="col-span-4 rounded-lg p-4 shadow bg-white">
-            <h2 class="text-2xl text-gray-800">Orders Summary</h2>
-
-            <div class="flex items-center justify-between my-4">
-                <h3>Price</h3>
-                <h4>{{cartDetails.totalCartPrice |currency:'GBP'}} </h4>
-            </div>
-            <button class="btn text-center" [routerLink]="['/checkout',cartDetails._id]">Proceed To CheckOut</button>
-        </div>
-
-
+    <div class="flex items-center justify-between mb-10">
+      <div>
+        <h1 class="section-title">Your Shopping Cart</h1>
+        <p class="text-slate-500 text-sm mt-2">
+          Manage your items and proceed to checkout
+        </p>
+      </div>
+      <div class="glass px-6 py-2 rounded-2xl flex items-center gap-3">
+        <i class="fas fa-shopping-basket text-green-600"></i>
+        <span class="font-bold text-slate-700">{{ cartDetails.products.length || 0 }} Items</span>
+      </div>
     </div>
+
+    @if (hasError) {
+      <div class="py-20 text-center glass">
+        <i class="fas fa-exclamation-triangle text-4xl text-amber-500 mb-4"></i>
+        <h3 class="text-xl font-bold text-slate-800 mb-2">Oops! Something went wrong</h3>
+        <p class="text-slate-500 mb-6">{{ errorMessage }}</p>
+        <button (click)="getLoggedUserData()" class="btn-main">
+          <i class="fas fa-sync-alt mr-2"></i> Retry
+        </button>
+      </div>
+    } @else {
+      @if (cartDetails.products.length) {
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Items List -->
+          <div class="lg:col-span-8 space-y-4">
+            @for (item of cartDetails.products; track item.product._id) {
+              <div class="glass p-4 md:p-6 grid grid-cols-12 gap-4 items-center group transition-all hover:border-green-300">
+                <!-- Thumbnail -->
+                <div class="col-span-3 md:col-span-2 aspect-square rounded-xl overflow-hidden bg-slate-50">
+                  <img [src]="item.product.imageCover"
+                       class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform"
+                       [alt]="item.product.title" />
+                </div>
+
+                <!-- Info -->
+                <div class="col-span-9 md:col-span-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div class="flex-1">
+                    <h3 class="font-bold text-slate-800 text-lg group-hover:text-green-700 transition-colors">
+                      {{ item.product.title }}
+                    </h3>
+                    <p class="text-green-600 font-bold mt-1">{{ item.price | currency }}</p>
+                  </div>
+
+                  <div class="flex items-center gap-6">
+                    <!-- Quantity controls -->
+                    <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200">
+                      <button (click)="updateCountItemData(item.product._id, item.count - 1)"
+                              [disabled]="item.count <= 1"
+                              class="w-8 h-8 flex items-center justify-center rounded-lg bg-white shadow-sm
+                                     text-slate-600 hover:text-green-600 disabled:opacity-50 transition-all">
+                        <i class="fas fa-minus text-xs"></i>
+                      </button>
+                      <span class="w-10 text-center font-bold text-slate-700">{{ item.count }}</span>
+                      <button (click)="updateCountItemData(item.product._id, item.count + 1)"
+                              class="w-8 h-8 flex items-center justify-center rounded-lg bg-white shadow-sm
+                                     text-slate-600 hover:text-green-600 transition-all">
+                        <i class="fas fa-plus text-xs"></i>
+                      </button>
+                    </div>
+
+                    <!-- Total per item -->
+                    <div class="text-right min-w-[100px]">
+                      <p class="text-slate-400 text-xs uppercase tracking-wider">Subtotal</p>
+                      <p class="font-black text-slate-800">{{ getItemTotal(item) | currency }}</p>
+                    </div>
+
+                    <!-- Remove -->
+                    <button (click)="removeItem(item.product._id)"
+                            class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-300 hover:text-red-500 hover:bg-red-50 transition-all">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Summary Sidebar -->
+          <div class="lg:col-span-4 sticky top-24">
+            <div class="glass p-8 bg-white">
+              <h2 class="text-2xl font-black text-slate-800 mb-6">Order Summary</h2>
+
+              <div class="space-y-4 mb-8">
+                <div class="flex justify-between text-slate-500">
+                  <span>Subtotal</span>
+                  <span class="font-bold text-slate-700">{{ cartDetails.totalCartPrice | currency }}</span>
+                </div>
+                <div class="flex justify-between text-slate-500">
+                  <span>Shipping</span>
+                  <span class="text-green-600 font-bold">Free</span>
+                </div>
+                <hr class="border-slate-100" />
+                <div class="flex justify-between items-end">
+                  <div>
+                    <span class="block text-slate-400 text-xs uppercase tracking-widest">Total Amount</span>
+                    <span class="text-3xl font-black text-green-700">{{ cartDetails.totalCartPrice | currency }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn !w-full !py-4 shadow-lg shadow-green-100 flex items-center justify-center gap-2"
+                      [routerLink]="['/checkout', cartDetails._id]">
+                Proceed to Checkout <i class="fas fa-arrow-right text-xs"></i>
+              </button>
+
+              <div class="mt-6 flex items-center justify-center gap-2 text-slate-400 text-sm">
+                <i class="fas fa-shield-alt"></i>
+                Secure Checkout Powered by FreshCart
+              </div>
+            </div>
+          </div>
+
+        </div>
+      } @else {
+        <!-- Empty Cart -->
+        <div class="py-20 text-center glass max-w-2xl mx-auto">
+          <div class="w-32 h-32 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6 text-slate-300">
+            <i class="fas fa-shopping-cart text-5xl"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-800 mb-2">Your cart is empty</h2>
+          <p class="text-slate-500 mb-8">Looks like you haven't added anything to your cart yet.</p>
+          <a routerLink="/home" class="btn-main inline-flex items-center gap-2">
+            <i class="fas fa-shopping-bag"></i> Start Shopping
+          </a>
+        </div>
+      }
+    }
+
+  </div>
 </section>

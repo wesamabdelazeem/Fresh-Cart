@@ -1,90 +1,121 @@
-<section class="p-10 bg-gray-200 my-14 md:w-1/2 mx-auto rounded-lg shadow ">
-    <h1 class="text-center text-gray-800  my-4 text-4xl">CheckOut</h1>
+<section class="py-16 pt-24 min-h-screen bg-slate-50">
+  <div class="container max-w-4xl">
 
-    <form [formGroup]="checkOutForm" >
-      <div formGroupName="shippingAddress" >
-                <div class="relative mb-3">
-            @let detailscontrol=checkOutForm.get('shippingAddress')?.get('details');
-            <textarea [class]="{'border-green-700':detailscontrol?.valid ,'border-red-700':detailscontrol?.invalid && detailscontrol?.touched}" formControlName="details" id="details" class="block rounded-t-lg text-gray-900 px-2.5 pb-2.5 pt-5 w-full text-sm text-heading bg-neutral-secondary-medium  border-gray-300 border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " ></textarea>
-            <label [class]="{'text-green-700':detailscontrol?.valid ,'text-red-700':detailscontrol?.invalid && detailscontrol?.touched}" for="details" class="absolute text-gray-500 font-semibold text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Details</label>
-            @if(detailscontrol?.errors&& detailscontrol?.touched){
-                <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
-                    <span class="sr-only">Danger</span>
-                    <div>
-                    <ul class="mt-1.5 list-disc list-inside">
-                        @if(detailscontrol?.getError('required')){
-                        <li>details is required</li>
-                        
+    <div class="text-center mb-12">
+      <h1 class="section-title">Checkout</h1>
+      <p class="text-slate-500 mt-2">Complete your order by providing shipping details</p>
+    </div>
 
-                        }
-                        
-                    </ul>
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Form Section -->
+      <div class="lg:col-span-8">
+        <div class="glass p-8 md:p-10 shadow-xl">
+          <h2 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+            <i class="fas fa-truck text-green-600"></i> Shipping Address
+          </h2>
+
+          <form [formGroup]="checkOutForm" class="space-y-6">
+            <div formGroupName="shippingAddress" class="space-y-6">
+
+              <!-- Details/Address -->
+              <div class="space-y-1">
+                @let detailscontrol = checkOutForm.get('shippingAddress')?.get('details');
+                <label for="details" class="text-sm font-bold text-slate-700 ml-1">Street Address / Details</label>
+                <div class="relative">
+                  <i class="fas fa-map-marker-alt absolute left-4 top-4 text-slate-400"></i>
+                  <textarea [class.border-red-500]="detailscontrol?.invalid && detailscontrol?.touched"
+                            [class.border-green-500]="detailscontrol?.valid && detailscontrol?.touched"
+                            formControlName="details" id="details"
+                            class="input-field !pl-11 min-h-[100px] resize-none"
+                            placeholder="Apartment, suite, unit, etc."></textarea>
+                </div>
+                @if(detailscontrol?.errors && detailscontrol?.touched){
+                  <div class="text-red-500 text-xs mt-1 ml-1 flex items-center gap-1">
+                    <i class="fas fa-circle-exclamation"></i>
+                    <span>Address details are required</span>
+                  </div>
+                }
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <!-- City -->
+                <div class="space-y-1">
+                  @let citycontrol = checkOutForm.get('shippingAddress')?.get('city');
+                  <label for="city" class="text-sm font-bold text-slate-700 ml-1">City</label>
+                  <div class="relative">
+                    <i class="fas fa-city absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input [class.border-red-500]="citycontrol?.invalid && citycontrol?.touched"
+                           [class.border-green-500]="citycontrol?.valid && citycontrol?.touched"
+                           type="text" formControlName="city" id="city"
+                           class="input-field !pl-11" placeholder="Cairo" />
+                  </div>
+                  @if(citycontrol?.errors && citycontrol?.touched){
+                    <div class="text-red-500 text-xs mt-1 ml-1 flex items-center gap-1">
+                      <i class="fas fa-circle-exclamation"></i>
+                      <span>City is required</span>
                     </div>
+                  }
                 </div>
 
-            }
-        
-        
-        </div>
-
-        <div class="relative mb-3">
-            @let citycontrol=checkOutForm.get('shippingAddress')?.get('city');
-            <input [class]="{'border-green-700':citycontrol?.valid ,'border-red-700':citycontrol?.invalid && citycontrol?.touched}" type="text"formControlName="city" id="city" class="block rounded-t-lg text-gray-900 px-2.5 pb-2.5 pt-5 w-full text-sm text-heading bg-neutral-secondary-medium  border-gray-300 border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " />
-            <label [class]="{'text-green-700':citycontrol?.valid ,'text-red-700':citycontrol?.invalid && citycontrol?.touched}" for="city" class="absolute text-gray-500 font-semibold text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">City</label>
-        
-            @if(citycontrol?.errors&& citycontrol?.touched){
-                <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
-                    <span class="sr-only">Danger</span>
-                    <div>
-                    <ul class="mt-1.5 list-disc list-inside">
-                        @if(citycontrol?.getError('required')){
-                        <li>City is required</li>
-
-                        }
-                        
-                        
-                    </ul>
+                <!-- Phone -->
+                <div class="space-y-1">
+                  @let phonecontrol = checkOutForm.get('shippingAddress')?.get('phone');
+                  <label for="phone" class="text-sm font-bold text-slate-700 ml-1">Phone Number</label>
+                  <div class="relative">
+                    <i class="fas fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input [class.border-red-500]="phonecontrol?.invalid && phonecontrol?.touched"
+                           [class.border-green-500]="phonecontrol?.valid && phonecontrol?.touched"
+                           type="tel" formControlName="phone" id="phone"
+                           class="input-field !pl-11" placeholder="01XXXXXXXXX" />
+                  </div>
+                  @if(phonecontrol?.errors && phonecontrol?.touched){
+                    <div class="text-red-500 text-xs mt-1 ml-1 flex flex-col gap-0.5">
+                      @if(phonecontrol?.getError('required')){ <span>Phone is required</span> }
+                      @if(phonecontrol?.getError('pattern')){ <span>Enter a valid Egyptian number</span> }
                     </div>
+                  }
                 </div>
+              </div>
 
-            }
-        
-        
-        </div>
-
-        <div class="relative mb-3">
-            @let phonecontrol=checkOutForm.get('shippingAddress')?.get('phone');
-            <input [class]="{'border-green-700':phonecontrol?.valid ,'border-red-700':phonecontrol?.invalid && phonecontrol?.touched}" type="tel"formControlName="phone" id="phone" class="block rounded-t-lg text-gray-900 px-2.5 pb-2.5 pt-5 w-full text-sm text-heading bg-neutral-secondary-medium  border-gray-300 border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer" placeholder=" " />
-            <label [class]="{'text-green-700':phonecontrol?.valid ,'text-red-700':phonecontrol?.invalid && phonecontrol?.touched}" for="phone" class="absolute text-gray-500 font-semibold text-sm text-body duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Phone</label>
-        
-            @if(phonecontrol?.errors&& phonecontrol?.touched){
-                <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
-                    <span class="sr-only">Danger</span>
-                    <div>
-                    <ul class="mt-1.5 list-disc list-inside">
-                        @if(phonecontrol?.getError('required')){
-                        <li>phone is required</li>
-
-                        }
-                        @if(phonecontrol?.getError('pattern')){
-                            <li>It must start with <span class="text-black font-bold">010, 011, 012,</span> or <span class="text-black font-bold">015</span></li>
-                        } 
-                        
-                    </ul>
-                    </div>
-                </div>
-
-            }
-        
-        
+            </div>
+          </form>
         </div>
       </div>
-    
-    </form>
-      <div class="flex item space-x-10">
-        <button type="button" class="btn" (click)="paymentByVisa()">Payment By Visa</button>
-        <button type="button" class="btn" (click)="PaymentByCash()">Payment By Cash</button>
-     </div>
-    
-    
+
+      <!-- Payment Section -->
+      <div class="lg:col-span-4 sticky top-24">
+        <div class="glass p-8 bg-white shadow-xl">
+          <h2 class="text-xl font-bold text-slate-800 mb-6">Payment Method</h2>
+
+          <div class="space-y-4">
+            <button type="button"
+                    (click)="paymentByVisa()"
+                    class="btn !w-full !py-4 !bg-gradient-to-r from-blue-600 to-indigo-700 shadow-blue-100 flex items-center justify-center gap-3">
+              <i class="fab fa-cc-visa text-xl"></i> Pay with Visa
+            </button>
+
+            <div class="relative flex items-center justify-center py-2">
+              <div class="border-t border-slate-100 w-full absolute"></div>
+              <span class="bg-white px-4 text-slate-400 text-xs font-bold uppercase relative z-10">Or</span>
+            </div>
+
+            <button type="button"
+                    (click)="PaymentByCash()"
+                    class="btn !w-full !py-4 shadow-green-100 flex items-center justify-center gap-3">
+              <i class="fas fa-money-bill-wave text-xl"></i> Cash on Delivery
+            </button>
+          </div>
+
+          <div class="mt-8 p-4 bg-slate-50 rounded-xl border border-slate-100">
+            <p class="text-xs text-slate-500 leading-relaxed text-center">
+              By completing your order, you agree to our <a href="#" class="text-green-600 underline">Terms of Service</a> and <a href="#" class="text-green-600 underline">Privacy Policy</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
 </section>
